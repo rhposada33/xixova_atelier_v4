@@ -9,13 +9,14 @@ import json
 import math
 import os
 import struct
+from pathlib import Path
 
-ROOT = "/home/rafa/RenderCasa/xixova_atelier_v4"
-MODEL_STEM = os.environ.get("XIXOVA_BUILDING_STEM", "xixova-building-visual-v2")
-SCENE_PREFIX = os.environ.get("XIXOVA_BUILDING_SCENE", "XIXOVA_BUILDING_VISUAL_V2")
-GLB_PATH = os.path.join(ROOT, "xixova", "maquette_web", "public", "building", MODEL_STEM + ".glb")
-REPORT_PATH = os.path.join(ROOT, "resultados", "building_visual_v2", MODEL_STEM + "-audit.json")
-BASELINE_PATH = os.path.join(ROOT, "xixova", "maquette_web", "public", "building", "xixova-building.glb")
+ROOT = Path(__file__).resolve().parents[2]
+MODEL_STEM = "xixova-building-visual-v2"
+SCENE_PREFIX = "XIXOVA_BUILDING_VISUAL_V2"
+GLB_PATH = ROOT / "xixova" / "maquette_web" / "public" / "building" / (MODEL_STEM + ".glb")
+REPORT_PATH = ROOT / "resultados" / "building_visual_v2" / (MODEL_STEM + "-audit.json")
+BASELINE_PATH = ROOT / "xixova" / "maquette_web" / "public" / "building" / "xixova-building.glb"
 
 EXPECTED_CODES = [str(floor * 100 + unit) for floor in range(1, 19) for unit in range(1, 5)]
 EXPECTED_NAMES = {"UNIT_" + code + "_PROXY" for code in EXPECTED_CODES}
@@ -91,7 +92,7 @@ def glb_summary(path):
     }
 
 if not os.path.isfile(GLB_PATH):
-    errors.append("missing GLB: " + GLB_PATH)
+    errors.append("missing GLB: " + str(GLB_PATH))
     glb = None
 else:
     glb = glb_summary(GLB_PATH)
@@ -115,4 +116,4 @@ with open(REPORT_PATH, "w", encoding="utf-8") as handle:
     json.dump(report, handle, indent=2, sort_keys=True)
 print(json.dumps(report, indent=2, sort_keys=True))
 if errors:
-    raise RuntimeError("Visual V2 audit failed; see " + REPORT_PATH)
+    raise RuntimeError("Visual V2 audit failed; see " + str(REPORT_PATH))
