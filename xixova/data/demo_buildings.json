@@ -5,14 +5,7 @@
     {
       "id": "escobar",
       "name": "Escobar Residences",
-      "organizationSlug": "escobar",
-      "projectSlug": "escobar-residences",
-      "defaultUnitCode": "1203",
       "floors": 18,
-      "unitsPerFloor": 4,
-      "inventory": "escobar_inventory.json",
-      "inventoryFormat": "legacy",
-      "inventoryProvider": "static",
       "models": {
         "standard": {
           "url": "building/xixova-building.glb",
@@ -41,14 +34,7 @@
     {
       "id": "jequitiba",
       "name": "Jequitibá",
-      "organizationSlug": "jequitiba",
-      "projectSlug": "jequitiba-residences",
-      "defaultUnitCode": "101",
       "floors": 20,
-      "unitsPerFloor": 3,
-      "inventory": "jequitiba_inventory.json",
-      "inventoryFormat": "property-units",
-      "inventoryProvider": "static",
       "models": {
         "standard": {
           "url": "building/jequitiba-building.glb",
@@ -73,14 +59,7 @@
     {
       "id": "canto-do-forte",
       "name": "Canto do Forte",
-      "organizationSlug": "canto-do-forte",
-      "projectSlug": "canto-do-forte-residences",
-      "defaultUnitCode": "1203",
       "floors": 16,
-      "unitsPerFloor": 4,
-      "inventory": "canto_do_forte_inventory.json",
-      "inventoryFormat": "property-units",
-      "inventoryProvider": "static",
       "models": {
         "standard": {
           "url": "building/canto-do-forte.glb",

@@ -1,6 +1,5 @@
 import {describe,expect,it} from 'vitest';
 import {buildingFromSearch,buildingModelUrl,buildings,getBuilding} from './buildingRegistry';
-import {StaticInventoryRepository} from '../infrastructure/inventory/static/StaticInventoryRepository';
 
 describe('registro de edificios del demo',()=>{
   it('resuelve URLs actuales y el alias de Jequitibá',()=>{
@@ -11,14 +10,10 @@ describe('registro de edificios del demo',()=>{
     expect(buildingModelUrl(getBuilding('escobar'),true)).toBe('building/promoven-premium.glb');
     expect(buildingModelUrl(getBuilding('jequitiba'),true)).toBe('building/jequitiba-building.glb');
   });
-  it('cada edificio tiene inventario local propio y unidad inicial válida',async()=>{
-    const repository=new StaticInventoryRepository();
-    const inventories=await Promise.all(buildings.map(item=>repository.listPublishedUnits({organizationSlug:item.organizationSlug,projectSlug:item.projectSlug})));
-    expect(inventories.map(items=>items.length)).toEqual([72,60,64]);
-    buildings.forEach((item,index)=>expect(inventories[index].some(unit=>unit.code===item.defaultUnitCode)).toBe(true));
-    expect(new Set(inventories.flatMap(items=>items.map(unit=>unit.id))).size).toBe(196);
-    expect(inventories[2].every(unit=>unit.interiorProjectId===undefined)).toBe(true);
+  it('mantiene modelos y metadatos visuales sin datos de inventario',()=>{
+    expect(buildings.map(item=>item.id)).toEqual(['escobar','jequitiba','canto-do-forte']);
+    expect(buildings.every(item=>item.floors>0&&item.models.standard.url)).toBe(true);
+    expect(buildings[2].interiorEnabled).toBe(false);
     expect(buildingFromSearch('?edificio=canto-do-forte&unidad=1604').id).toBe('canto-do-forte');
-    expect(inventories[1].every(unit=>unit.interiorProjectId===undefined)).toBe(true);
   });
 });

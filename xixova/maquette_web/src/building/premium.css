@@ -1,4 +1,4 @@
-/* Editorial property discovery, shared by the live inventory and 3D selection. */
+/* Editorial presentation styles for the 3D building viewer. */
 .building-app{--escobar-green:#064d43;--escobar-ink:#17252b;--escobar-gold:#b58a3b;--escobar-shadow:0 18px 55px #243b2920;background:#faf9f6}
 .building-app .building-header{height:82px;padding:0 3%;background:#faf9f6;gap:24px}
 .building-app .building-brand{min-width:220px}.building-app .building-brand>b{border-radius:4px;width:42px;height:45px;font-size:29px}.building-app .building-brand>span{font-size:17px;letter-spacing:2.3px}.building-app .building-brand small{font-size:8px;letter-spacing:1px;margin-top:5px}

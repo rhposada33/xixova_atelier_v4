@@ -1,5 +1,4 @@
 import type { ProjectSolarConfig } from "./solar/types";
-export type {PropertyUnit as BuildingUnit,UnitStatus as UnitAvailability,UnitFilters} from './domain/inventory';
 
 export type Vec2 = [number, number];
 export type Vec3 = [number, number, number];
@@ -16,6 +15,6 @@ export interface SceneData {
   activos_glb:boolean; web_assets?:{inicial:string;objetivo:string;proxies:string[];niveles:Record<string,WebAssetLevel>};
 }
 export type BuildingVisualMode="neutral_day"|"warm_dusk";
-export interface BuildingManifest { organizationSlug:string;projectSlug:string;defaultUnitCode:string;model:string;inventory:string;visualModes:BuildingVisualMode[];statistics:string;residentialFloors:number;units:number;provisional:boolean }
 export interface CatalogProject { id:string; name:string; variant:string; floors:number[]; units:string[]; scene:string; manifest:string; thumbnail:string; bytes:number }
-export interface CatalogManifest { schema:1; defaultProject:string;defaultView?:"building"|"interior";defaultBuilding?:string;buildings?:Array<{id:string;name:string;organizationSlug:string;projectSlug:string;defaultUnitCode:string;floors:number;inventory:string;inventoryFormat:'legacy'|'property-units';inventoryProvider:'static';environment?:{url:string;sha256:string};models:{standard:{url:string;sha256:string};premium?:{url:string;sha256:string}}}>;building?:BuildingManifest;projects:CatalogProject[] }
+export interface CatalogBuilding {id:string;name:string;floors:number;visualExperience:'v2'|'standard'|'coastal';environment?:{url:string;sha256:string};models:{standard:{url:string;sha256:string};premium?:{url:string;sha256:string}}}
+export interface CatalogManifest { schema:1; defaultProject:string;defaultView?:"building"|"interior";defaultBuilding?:string;buildings?:CatalogBuilding[];building?:{model:string;visualModes:BuildingVisualMode[];residentialFloors:number};projects:CatalogProject[] }

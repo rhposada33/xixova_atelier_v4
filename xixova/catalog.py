@@ -4,7 +4,6 @@ from __future__ import annotations
 import json
 import os
 import shutil
-from html import escape
 from pathlib import Path
 
 import yaml
@@ -21,15 +20,6 @@ DEFAULT_CATALOG = {
         {"id": "terraza_luz", "name": "Terraza Luz", "project": "proyectos/terraza_luz/proyecto.yaml", "variant": "editorial_jardin", "floors": [6, 8, 10], "units": ["01", "04"]},
     ],
 }
-
-def build_building_inventory() -> list[dict]:
-    """Carga el fixture temporal compartido por web, catálogo y seed SQL."""
-    fixture = Path(__file__).resolve().parent / "data" / "escobar_inventory.json"
-    units = json.loads(fixture.read_text(encoding="utf-8"))
-    if not isinstance(units, list) or len(units) != 72:
-        raise ValueError("El fixture de Escobar debe contener exactamente 72 unidades.")
-    return units
-
 
 def load_catalog_config(filename: Path | None, root: Path) -> dict:
     value = yaml.safe_load(filename.read_text(encoding="utf-8")) if filename else DEFAULT_CATALOG
@@ -77,61 +67,32 @@ def export_catalog(destination: Path, config_file: Path | None = None, profile: 
             "thumbnail": f"projects/{declared['id']}/data/miniatura.svg",
             "bytes": result["bytes"],
         })
-    building_dir = staging / "building"
-    building_dir.mkdir(exist_ok=True)
-    inventory = build_building_inventory()
-    (building_dir / "inventory.json").write_text(json.dumps(inventory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     public_buildings = []
     for building in demo_registry["buildings"]:
-        inventory_url = "building/inventory.json" if building["id"] == "escobar" else f"building/{building['id']}-inventory.json"
-        if building["id"] != "escobar":
-            shutil.copy2(root / "xixova" / "data" / building["inventory"], staging / inventory_url)
         public_buildings.append({
-            "id": building["id"], "name": building["name"],
-            "organizationSlug": building["organizationSlug"], "projectSlug": building["projectSlug"],
-            "defaultUnitCode": building["defaultUnitCode"], "floors": building["floors"],
-            "inventory": inventory_url, "inventoryFormat": building["inventoryFormat"],
-            "inventoryProvider": building["inventoryProvider"], "models": building["models"],
+            "id": building["id"], "name": building["name"], "floors": building["floors"],
+            "visualExperience": building["visualExperience"], "models": building["models"],
             **({"environment": building["environment"]} if building.get("environment") else {}),
         })
-    public_url = os.environ.get("ESCOBAR_PUBLIC_URL", "https://www.promoven.online").rstrip("/")
-    social_image = f"{public_url}/social/escobar-residences.png"
-    for unit in inventory:
-        unit_url = f"{public_url}/unidades/{unit['code']}/"
-        app_url = f"/demo?vista=edificio&unidad={unit['code']}"
-        title = f"Unidade {unit['code']} · Escobar Residences"
-        description = (
-            f"{unit['privateAreaM2']} m², {unit['bedrooms']} dormitórios, andar {unit['floor']}. "
-            "Conheça esta unidade e explore sua tipologia ilustrativa em 3D."
-        )
-        page = f'''<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/><title>{escape(title)}</title>
-<meta name="description" content="{escape(description)}"/><link rel="canonical" href="{escape(unit_url)}"/>
-<link rel="icon" type="image/svg+xml" href="../../favicon.svg"/><meta property="og:type" content="website"/>
-<meta property="og:locale" content="pt_BR"/><meta property="og:site_name" content="Escobar Residences"/>
-<meta property="og:title" content="{escape(title)}"/><meta property="og:description" content="{escape(description)}"/>
-<meta property="og:url" content="{escape(unit_url)}"/><meta property="og:image" content="{escape(social_image)}"/>
-<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Vista 3D do Escobar Residences"/><meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="{escape(title)}"/><meta name="twitter:description" content="{escape(description)}"/>
-<meta name="twitter:image" content="{escape(social_image)}"/><meta http-equiv="refresh" content="0;url={escape(app_url)}"/>
-<script>location.replace({json.dumps(app_url)})</script></head><body><p>Abrindo a <a href="{escape(app_url)}">Unidade {unit['code']}</a>…</p></body></html>'''
-        unit_dir = staging / "unidades" / unit["code"]
-        unit_dir.mkdir(parents=True, exist_ok=True)
-        (unit_dir / "index.html").write_text(page, encoding="utf-8")
     default_building = next(item for item in public_buildings if item["id"] == demo_registry["defaultBuilding"])
-    manifest = {"schema": 1, "defaultProject": public_projects[0]["id"], "defaultView": "building", "defaultBuilding": demo_registry["defaultBuilding"], "buildings": public_buildings, "building": {"organizationSlug": default_building["organizationSlug"], "projectSlug": default_building["projectSlug"], "defaultUnitCode": default_building["defaultUnitCode"], "model": default_building["models"]["standard"]["url"], "inventory": default_building["inventory"], "visualModes": ["neutral_day", "warm_dusk"], "statistics": "building/asset-statistics.json", "residentialFloors": default_building["floors"], "units": len(inventory), "provisional": True}, "projects": public_projects}
+    manifest = {
+        "schema": 1,
+        "defaultProject": public_projects[0]["id"],
+        "defaultView": "building",
+        "defaultBuilding": demo_registry["defaultBuilding"],
+        "buildings": public_buildings,
+        "building": {
+            "model": default_building["models"]["standard"]["url"],
+            "visualModes": ["neutral_day", "warm_dusk"],
+            "residentialFloors": default_building["floors"],
+        },
+        "projects": public_projects,
+    }
     (staging / "catalog.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    # `vercel --cwd <destino>` guarda aquí el vínculo del proyecto. Es estado
-    # local, no un artefacto de la publicación, y debe sobrevivir al reemplazo
-    # atómico para que los siguientes despliegues manuales no pidan relink.
-    vercel_link = destination / ".vercel"
-    if vercel_link.is_dir():
-        shutil.copytree(vercel_link, staging / ".vercel")
     if destination.exists():
         shutil.rmtree(destination)
     staging.replace(destination)
     return {"ok": True, "salida": str(destination), "proyectos": len(public_projects), "catalogo": str(destination / "catalog.json")}
 
 
-__all__ = ["build_building_inventory", "export_catalog", "load_catalog_config", "serve"]
+__all__ = ["export_catalog", "load_catalog_config", "serve"]

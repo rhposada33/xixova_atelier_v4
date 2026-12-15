@@ -63,20 +63,16 @@ Los modos `neutral_day` y `warm_dusk` ajustan cielo, luz hemisférica, sol y exp
 
 - `src/building/inventory.ts`: configuración y generación de datos, tipos, filtros y reglas comerciales.
 - `src/building/BuildingScene.tsx`: carga de GLB, orbitación, luces, selección y estados.
-- `src/building/BuildingApp.tsx`: portada, ficha, filtros, matriz, comparación, favoritos y entorno.
+- `src/building/BuildingApp.tsx`: selector de edificio, controles de cámara e iluminación.
 - `src/building/building.css`: estilos responsive de la portada.
 - `src/main.tsx` y `src/InteriorApp.tsx`: entrada y carga diferida del visor histórico.
 - `building_model.py`: receta original de reconstrucción.
-- `src/building/inventory.test.ts` y `tests/building.spec.ts`: contratos y flujos de usuario.
+- `src/building/BuildingScene.tsx`: carga de los modelos GLB y controles Three.js.
 
 El worker de la primera ronda no ejecutó build, pruebas ni capturas por instrucción del coordinador. Esos resultados y las rondas de Dream Loop se registran por el coordinador, no se afirman aprobados aquí. Las pruebas e2e históricas del interior deben abrir `?view=interior`; las nuevas pruebas de edificio abren `/`. El servidor e2e sirve `publicaciones/catalogo_xixova`; por tanto debe actualizarse esa publicación con el build antes de ejecutarlas.
 
-## Sustituir la demostración por datos reales
+## Datos del visor
 
-1. Reemplazar el generador `inventory` por un archivo o endpoint que cumpla `BuildingUnit`; mantener IDs estables o actualizar `modelObjectId` junto al GLB.
-2. Confirmar número de plantas, cuatro unidades o distribución real, áreas, dormitorios, suites, estacionamientos y disponibilidad. Regenerar los contadores a partir de los datos, nunca escribirlos en componentes.
-3. Sustituir orientaciones y vistas por información topográfica validada; recalcular preferencias solares con coordenadas y norte reales.
-4. Mapear `interiorProjectId` a un proyecto real por unidad/tipología. Quitar el enlace ilustrativo cuando exista un interior correspondiente.
-5. Confirmar precios, fecha de actualización y publicación. Cualquier integración comercial futura debe implementarse explícitamente; actualmente no hay reserva, CRM, pagos ni envío de propuesta.
+El selector carga únicamente modelos GLB y metadatos visuales desde `xixova/data/demo_buildings.json`. No incluye disponibilidad, precios, datos de compradores ni información de unidades.
 
 Para una reconstrucción precisa se necesitan planos de plantas, elevaciones ortográficas, número real de plantas y unidades por piso, orientación geográfica, especificaciones de materiales, cotas y medidas, y archivos CAD/BIM. Fotografías adicionales de las fachadas posteriores y del acceso también reducirían las suposiciones.

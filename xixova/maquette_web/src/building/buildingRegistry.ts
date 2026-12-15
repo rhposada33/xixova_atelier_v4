@@ -1,12 +1,9 @@
 import source from '../../../data/demo_buildings.json';
-import type {ProjectInventoryConfig} from '../domain/inventory';
 
-export interface BuildingConfig extends ProjectInventoryConfig {
+export interface BuildingConfig {
   id:string;
   name:string;
-  inventory:string;
-  inventoryFormat:'legacy'|'property-units';
-  inventoryProvider:'static';
+  floors:number;
   models:{standard:{url:string;sha256:string};premium?:{url:string;sha256:string}};
   camera:{original:{targetY:number;distance:number;height:number};premium:{targetY:number;distance:number;height:number}};
   visualExperience:'v2'|'standard'|'coastal';
@@ -17,9 +14,6 @@ export interface BuildingConfig extends ProjectInventoryConfig {
 export const buildings:readonly BuildingConfig[]=source.buildings.map(item=>({
   ...item,
   visualExperience:item.visualExperience as BuildingConfig['visualExperience'],
-  inventoryFormat:item.inventoryFormat as BuildingConfig['inventoryFormat'],
-  inventoryProvider:item.inventoryProvider as BuildingConfig['inventoryProvider'],
-  modelUrl:item.models.standard.url,
 }));
 export const defaultBuildingId=source.defaultBuilding;
 export function getBuilding(id:string|null|undefined):BuildingConfig{

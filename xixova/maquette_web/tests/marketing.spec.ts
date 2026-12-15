@@ -1,19 +1,18 @@
 import {expect,test} from '@playwright/test';
 
-test('landing pública apresenta a Promoven e mantém captação desativada sem dados legais',async({page})=>{
+test('landing pública apresenta a Promoven e conduz à demonstração',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/');
   await expect(page).toHaveTitle('Promoven | Experiências imobiliárias interativas');
   await expect(page.getByRole('heading',{level:1,name:'Transforme empreendimentos em experiências de compra'})).toBeVisible();
-  await expect(page.getByRole('link',{name:'Agendar uma apresentação'})).toHaveCount(0);
-  await expect(page.getByRole('button',{name:'Solicitar avaliação inicial'})).toHaveCount(0);
   await expect(page.locator('.hero-gallery img')).toHaveAttribute('src','/marketing/promoven-interior.jpg');
   await expect(page.getByRole('link',{name:/Explorar demonstração/}).first()).toHaveAttribute('href','/demo');
 });
 
-test('a página explica que o canal comercial ainda está em preparação',async({page})=>{
+test('a seção de contato apresenta somente a demonstração',async({page})=>{
   await page.goto('/');
-  await expect(page.getByText('O canal de solicitações comerciais está em preparação.')).toBeVisible();
+  await expect(page.locator('#contato')).toContainText('Explore a demonstração interativa da plataforma.');
+  await expect(page.locator('#contato').locator('form')).toHaveCount(0);
   await expect(page.getByRole('link',{name:'Explorar demonstração'}).last()).toHaveAttribute('href','/demo');
 });
 
