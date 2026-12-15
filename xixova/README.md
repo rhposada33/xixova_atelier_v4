@@ -73,8 +73,8 @@ uv run xixova_cli.py recorrido -p proyectos/mi_apto/proyecto.yaml --perfil fotog
 
 `presentacion.yaml` puede declarar HDRI, sol físico, temperatura de luces, gestión de
 color, exposición por toma y postproducción. Los materiales admiten mapas de color,
-roughness, normal y height con escala métrica. El descargador reproducible
-`xixova/descargar_recursos_pbr.py` conserva procedencia, licencia y SHA-256 de los mapas CC0.
+roughness, normal y height con escala métrica. Los mapas usados deben contar con
+procedencia y licencia documentadas en el proyecto.
 
 Cada perfil acepta opcionalmente `motor` (`CYCLES` o `BLENDER_WORKBENCH`), `denoise`, `umbral_adaptativo`, `crf` y `preset`. Los valores ausentes conservan el comportamiento anterior. La [evidencia de consolidación](../docs/CONSOLIDACION_PRODUCCION.md) relaciona las funciones migradas con el pipeline archivado.
 

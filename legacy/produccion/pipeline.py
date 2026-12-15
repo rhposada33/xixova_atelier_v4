@@ -158,9 +158,6 @@ def compare(c):
 def optimize_vram(c):
     blender(c,'optimizar_vram.py',('--objetivo-mb',str(c['calidad']['objetivo_vram_mb'])))
 
-def ensure_pbr(c):
-    subprocess.run([sys.executable,str(HERE/'scripts'/'descargar_recursos_pbr.py'),'--destino',c['rutas']['recursos_pbr']],check=True)
-
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('-c','--config',type=Path,default=HERE/'proyecto.yaml')
     ap.add_argument('accion',choices=['validar','resolver','preparar','construir','camaras','revisar','pilotos','animatica','render','montar','estado','biblioteca','auditar-calidad','comparar','optimizar-vram'])
@@ -175,7 +172,7 @@ def main():
         if dst.exists(): print('Existe, no se sobrescribe:',dst)
         else: shutil.copy2(c['rutas']['base'],dst); print(dst)
     elif a.accion=='construir':
-        ensure_pbr(c); blender(c,'construir_fotorrealismo_v3.py',('--quality',a.quality))
+        blender(c,'construir_fotorrealismo_v3.py',('--quality',a.quality))
     elif a.accion=='camaras': blender(c,'configurar_recorrido_completo.py')
     elif a.accion=='revisar':
         checks=','.join(str(x) for s in c['tomas'] for x in (s['inicio'],(s['inicio']+s['fin'])//2,s['fin']))
@@ -187,7 +184,7 @@ def main():
     elif a.accion=='render': render(c,'final')
     elif a.accion=='montar': assemble(c,'final')
     elif a.accion=='biblioteca':
-        ensure_pbr(c); blender(c,'construir_fotorrealismo_v3.py',('--quality',a.quality))
+        blender(c,'construir_fotorrealismo_v3.py',('--quality',a.quality))
         blender(c,'normalizar_biblioteca.py',('--biblioteca',c['rutas']['biblioteca']),target=c['rutas']['biblioteca'])
         blender(c,'generar_previews_biblioteca.py',('--biblioteca',c['rutas']['biblioteca']),target=c['rutas']['biblioteca'])
     elif a.accion=='auditar-calidad': quality_audit(c)

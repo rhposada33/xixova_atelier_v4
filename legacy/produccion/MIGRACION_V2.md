@@ -30,5 +30,5 @@ export XIXOVA_OUTPUT_DIR="/ruta/a/resultados"
 ```
 
 La biblioteca binaria y las imágenes permanecen fuera de Git. Sí se versionan
-`proyecto.yaml`, `catalogo_activos.json`, `recetas_colocacion.json`, scripts,
+`proyecto.yaml`, `catalogo_activos_v3.json`, `recetas_colocacion.json`, scripts,
 pruebas y créditos.

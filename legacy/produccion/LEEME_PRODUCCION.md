@@ -6,9 +6,10 @@ La escena activa de esta fase es `trabajo/xixova_recorrido_fotorrealista_v2.blen
 y la biblioteca externa es `xixova_interiores_v2.blend`. Ambas se crearon como
 versiones nuevas: la escena completa y la biblioteca v1 permanecen intactas.
 
-Los materiales CC0 se descargan reproduciblemente desde Poly Haven y se guardan
-fuera de Git. El manifiesto conserva URL, autor, tamaño y SHA-256. La escena de
-entrega empaca estos mapas. Los pilotos usan Cycles CUDA, 746×420 y 32 muestras.
+Los mapas PBR requeridos deben estar disponibles en la ruta local `recursos_pbr`
+de `proyecto.yaml` antes de construir. Este repositorio ya no incluye
+descargadores de texturas ni activos de BlenderKit. Los pilotos usan Cycles CUDA,
+746×420 y 32 muestras.
 
 ```bash
 bash produccion/xixova.sh pipeline preparar
@@ -164,7 +165,7 @@ secundaria. Esas zonas se completan mediante
 `scripts/completar_zonas_y_biblioteca.py`, que también genera 18 colecciones y
 12 materiales reutilizables en
 `/home/rafa/RenderCasa/biblioteca_blender/xixova_interiores_v1.blend`. El
-catálogo versionable está en `catalogo_activos.json`; la biblioteca binaria no
+catálogo versionable está en `catalogo_activos_v3.json`; la biblioteca binaria no
 entra en Git. Sus 18 colecciones y 12 materiales (30 activos) poseen miniatura.
 
 Tras las dos rondas automáticas, el usuario autorizó un ajuste manual adicional

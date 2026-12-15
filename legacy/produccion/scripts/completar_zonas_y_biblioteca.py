@@ -227,7 +227,7 @@ def main():
           'dependencias':[],'triangulos':0,'memoria_estimada_mb':0,'materiales':[material.name],'texturas':textures,
           'miniatura':True,'validado':True,'hash_receta_sha256':hashlib.sha256(recipe.encode()).hexdigest()})
     payload={'schema':2,'biblioteca':'${XIXOVA_LIBRARY_DIR}/xixova_interiores_v1.blend','activos':entries}
-    (ROOT/'catalogo_activos.json').write_text(json.dumps(payload,indent=2,ensure_ascii=False),encoding='utf-8')
+    (ROOT/'catalogo_activos_v3.json').write_text(json.dumps(payload,indent=2,ensure_ascii=False),encoding='utf-8')
     digest=hashlib.sha256(libfile.read_bytes()).hexdigest(); (LIB/'SHA256.txt').write_text(digest+'  '+libfile.name+'\n')
     print(f'ZONAS_COMPLETADAS={len(entries)} activos; biblioteca={libfile}; sha256={digest}')
 
