@@ -12,7 +12,7 @@
       "unitsPerFloor": 4,
       "inventory": "escobar_inventory.json",
       "inventoryFormat": "legacy",
-      "inventoryProvider": "supabase",
+      "inventoryProvider": "static",
       "models": {
         "standard": {
           "url": "building/xixova-building.glb",

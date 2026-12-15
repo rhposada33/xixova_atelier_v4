@@ -67,12 +67,6 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: "three", test: /node_modules\/three\//, priority: 20 },
-            {
-              name: "supabase",
-              test: /node_modules\/@supabase\//,
-              priority: 20,
-            },
-            { name: "portal", test: /src\/portal\//, priority: 10 },
           ],
         },
       },

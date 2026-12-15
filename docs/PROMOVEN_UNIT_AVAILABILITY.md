@@ -2,8 +2,7 @@
 
 `UnitAvailabilityMatrix` é uma demonstração visual local para a landing. Os
 60 registros da matriz, seus estados, áreas, vistas e preços são gerados de
-forma determinista no navegador e não consultam Supabase, o inventário do
-portal nem qualquer serviço remoto.
+forma determinista no navegador e não consultam qualquer serviço remoto.
 
 Os totais `54 Disponíveis`, `6 Reservadas` e `12 Vendidas` são indicadores
 comerciais ilustrativos independentes das 60 células visíveis. A seleção muda

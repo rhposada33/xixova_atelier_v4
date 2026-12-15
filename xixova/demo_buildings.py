@@ -45,7 +45,7 @@ def validate_demo_buildings(root: Path = ROOT) -> dict:
         label = building["id"]
         if not re.fullmatch(r"[a-z][a-z0-9_-]*", label):
             raise ValueError(f"ID de edificio inválido: {label}")
-        if building.get("inventoryFormat") not in {"legacy", "property-units"} or building.get("inventoryProvider") not in {"static", "supabase"}:
+        if building.get("inventoryFormat") not in {"legacy", "property-units"} or building.get("inventoryProvider") != "static":
             raise ValueError(f"{label}: formato o proveedor de inventario inválido")
         if building.get("visualExperience") not in {"v2", "standard", "coastal"}:
             raise ValueError(f"{label}: perfil visual desconocido")

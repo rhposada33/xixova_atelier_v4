@@ -68,7 +68,7 @@ No generalizar los parches de Terraza Luz: su cargador selecciona directamente `
 
 **Visor real:** dos vistas desktop, nivel y URL del modelo correctos, muebles visibles sin duplicaciones detectables, controles afectados comprobados. Una comparación aislada no valida la integración con el demo.
 
-**Publicación:** seguir [CATALOGO_WEB.md](CATALOGO_WEB.md), identificar proyecto Vercel por ID y nombre remoto vigente, construir con variables públicas sin mostrarlas, conservar HTML/rutas/activos. Validar la URL exacta y sus parámetros, con y sin `www` si se usan ambos. Comprobar HTTP, consola, captura y SHA-256 del GLB servido. Un estado `READY` solo confirma que terminó el despliegue.
+**Maqueta local:** generar y revisar el catálogo estático y sus activos localmente. No quedan scripts de publicación ni configuración de despliegue en este repositorio.
 
 **Persistencia:** guardar el modelo fuente aprobado y su integración en el build. Revisar metadatos de tamaño, niveles y manifiestos para que no describan archivos anteriores. Actualizar el estado de entrega tras aprobación/publicación; conservar informes previos identificados como históricos.
 

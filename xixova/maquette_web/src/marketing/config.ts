@@ -6,4 +6,3 @@ export const whatsappUrl=whatsappNumber?`https://wa.me/${whatsappNumber}?text=${
 export const contactUrl=whatsappUrl;
 
 export const commercialLegalReady=Boolean(clean(import.meta.env.VITE_PROMOVEN_LEGAL_ENTITY)&&clean(import.meta.env.VITE_PROMOVEN_CNPJ)&&clean(import.meta.env.VITE_PROMOVEN_ADDRESS)&&clean(import.meta.env.VITE_PROMOVEN_PRIVACY_CONTACT)&&import.meta.env.VITE_PROMOVEN_PRIVACY_APPROVED==='true');
-export const commercialLeadsEnabled=import.meta.env.VITE_PROMOVEN_LEADS_ENABLED==='true'&&Boolean(clean(import.meta.env.VITE_PROMOVEN_LEADS_ENDPOINT))&&(import.meta.env.VITE_APP_ENV==='staging'||(commercialLegalReady&&clean(import.meta.env.VITE_PROMOVEN_LEADS_ENDPOINT)?.startsWith('https://')));

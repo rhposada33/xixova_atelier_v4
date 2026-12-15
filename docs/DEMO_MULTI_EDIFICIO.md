@@ -9,7 +9,7 @@ Para preparar otro edificio:
 3. Definir el encuadre original y premium del edificio. Si no se ofrece un interior válido en el catálogo, usar `interiorEnabled: false`.
 4. Ejecutar `PYTHONPATH=. python3 scripts/check_demo_buildings.py`, las pruebas web y el build. El exportador repite la validación antes de reemplazar un catálogo. Probar `/demo?edificio=<id>&unidad=<código>` en desktop y móvil.
 
-Los enlaces sin `edificio` abren Escobar. `?cliente=jequitiba` se normaliza a `?edificio=jequitiba`. En producción, Escobar sigue consultando Supabase; Jequitibá y Canto do Forte usan inventarios locales independientes del demo. El registro define qué se muestra, y el exportador publica `buildings` en `catalog.json` mientras mantiene `building` para clientes antiguos.
+Los enlaces sin `edificio` abren Escobar. `?cliente=jequitiba` se normaliza a `?edificio=jequitiba`. Los tres edificios usan inventarios estáticos locales independientes del demo. El registro define qué se muestra, y el exportador publica `buildings` en `catalog.json` mientras mantiene `building` para clientes antiguos.
 
 ## Canto do Forte
 

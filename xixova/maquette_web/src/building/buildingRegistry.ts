@@ -6,7 +6,7 @@ export interface BuildingConfig extends ProjectInventoryConfig {
   name:string;
   inventory:string;
   inventoryFormat:'legacy'|'property-units';
-  inventoryProvider:'static'|'supabase';
+  inventoryProvider:'static';
   models:{standard:{url:string;sha256:string};premium?:{url:string;sha256:string}};
   camera:{original:{targetY:number;distance:number;height:number};premium:{targetY:number;distance:number;height:number}};
   visualExperience:'v2'|'standard'|'coastal';
